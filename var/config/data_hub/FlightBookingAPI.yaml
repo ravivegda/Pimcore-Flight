@@ -1,0 +1,386 @@
+pimcore_data_hub:
+    configurations:
+        FlightBookingAPI:
+            general:
+                active: true
+                type: graphql
+                name: FlightBookingAPI
+                description: ''
+                group: ''
+                modificationDate: 1757688990
+                path: null
+                createDate: 1757673891
+            schema:
+                queryEntities:
+                    FlightBooking:
+                        id: FlightBooking
+                        name: FlightBooking
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: id
+                                        label: ID
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: fullpath
+                                        label: 'Full Path'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: key
+                                        label: Key
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flight
+                                        label: Flight
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: customer
+                                        label: Customer
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Journeydate
+                                        label: Journeydate
+                                        dataType: date
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Passengers
+                                        label: Passengers
+                                        dataType: fieldcollections
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Bookingtime
+                                        label: Bookingtime
+                                        dataType: datetime
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: published
+                                        label: Published
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: creationDate
+                                        label: 'Creation Date'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: modificationDate
+                                        label: 'Modification Date'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: filename
+                                        label: Filename
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: classname
+                                        label: classname
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: index
+                                        label: Indexed
+                                        dataType: system
+                                    isOperator: false
+                    Customer:
+                        id: Customer
+                        name: Customer
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: Customername
+                                        label: Customername
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: email
+                                        label: CustomerEmail
+                                        dataType: email
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: CustomerPhonenumber
+                                        label: 'Customer Phonenumber'
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: CustomerAddress
+                                        label: 'Customer Address'
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: published
+                                        label: published
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: id
+                                        label: ID
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: fullpath
+                                        label: 'Full Path'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: creationDate
+                                        label: creationDate
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: key
+                                        label: Key
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: modificationDate
+                                        label: modificationDate
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: classname
+                                        label: classname
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: filename
+                                        label: filename
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: index
+                                        label: index
+                                        dataType: system
+                                    isOperator: false
+                    FlightInfo:
+                        id: FlightInfo
+                        name: FlightInfo
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: FlightID
+                                        label: 'Flight I D'
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Airlineoperator
+                                        label: Airlineoperator
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightmaker
+                                        label: Flightmaker
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightroutes
+                                        label: Flightroutes
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Price
+                                        label: Price
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Seatingcapacity
+                                        label: Seatingcapacity
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightstatus
+                                        label: Flightstatus
+                                        dataType: booleanSelect
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: fullpath
+                                        label: fullpath
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: key
+                                        label: key
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: id
+                                        label: id
+                                        dataType: system
+                                    isOperator: false
+                mutationEntities:
+                    FlightBooking:
+                        id: FlightBooking
+                        name: FlightBooking
+                        update: true
+                        create: true
+                        delete: true
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: Flight
+                                        label: Flight
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: customer
+                                        label: Customer
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Journeydate
+                                        label: Journeydate
+                                        dataType: date
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Passengers
+                                        label: Passengers
+                                        dataType: fieldcollections
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Bookingtime
+                                        label: Bookingtime
+                                        dataType: datetime
+                                    isOperator: false
+                specialEntities:
+                    document:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    document_folder:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    asset:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    asset_folder:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    asset_listing:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    object_folder:
+                        read: true
+                        create: true
+                        update: true
+                        delete: true
+                    translation:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    translation_listing:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+            security:
+                method: datahub_apikey
+                apikey:
+                    - d3e1ee5db1fb729a279ae74fbcb577a7
+                skipPermissionCheck: false
+                disableIntrospection: false
+            workspaces:
+                asset: {  }
+                document: {  }
+                object:
+                    -
+                        read: true
+                        cpath: /FlightBooking
+                        create: true
+                        update: true
+                        delete: true
+                        id: extModel2857-1
+                    -
+                        read: true
+                        cpath: /FlightMaker
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel2857-2
+                    -
+                        read: true
+                        cpath: /Flight
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel2857-3
+                    -
+                        read: true
+                        cpath: /Customer
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel2857-4
+                    -
+                        read: true
+                        cpath: /FlightRoutes
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel2857-5
+                    -
+                        read: true
+                        cpath: /AirlineOperator
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel2857-7
+            permissions:
+                user: {  }
+                role: {  }

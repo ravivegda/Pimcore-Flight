@@ -1,0 +1,49 @@
+pimcore:
+    workflows:
+        flight_booking_workflow:
+            label: 'Flight Booking Workflow'
+            type: 'state_machine'
+            supports:
+                - 'Pimcore\Model\DataObject\FlightBooking'
+            places:
+                draft:
+                    label: 'Draft'
+                    title: 'Draft Booking'
+                    color: '#377ea9'
+                review:
+                    label: 'Review'
+                    title: 'Review Booking'
+                    color: '#28a013'
+                approved:
+                    label: 'Approved'
+                    title: 'Approved Booking'
+                    color: '#d9ef36'
+                cancelled:
+                    label: 'Cancelled'
+                    title: 'Cancelled Booking'
+                    color: 'red'
+            transitions:
+                send_to_review:
+                    from: 'draft'
+                    to: 'review'
+                    guard: "is_granted('ROLE_DATA_CREATOR') or is_fully_authenticated() and is_granted('ROLE_PIMCORE_ADMIN')"
+                    options:
+                        label: 'Draft → Review'
+                approve_booking:
+                    from: 'review'
+                    to: 'approved'
+                    guard: "is_granted('ROLE_DATA_REVIEWER') or is_granted('ROLE_DATA_APPROVER') or is_fully_authenticated() and is_granted('ROLE_PIMCORE_ADMIN')"
+                    options:
+                        label: 'Review → Approved'
+                cancel_from_review:
+                    from: 'review'
+                    to: 'cancelled'
+                    guard: "is_granted('ROLE_DATA_REVIEWER') or is_granted('ROLE_DATA_APPROVER')"
+                    options:
+                        label: 'Review → Cancelled'
+                cancel_from_approved:
+                    from: 'approved'
+                    to: 'cancelled'
+                    guard: "is_granted('ROLE_DATA_APPROVER') or is_fully_authenticated() and is_granted('ROLE_PIMCORE_ADMIN')"
+                    options:
+                        label: 'Approved → Cancelled'

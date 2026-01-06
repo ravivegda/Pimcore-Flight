@@ -1,0 +1,350 @@
+pimcore_data_hub:
+    configurations:
+        FlightAPI:
+            general:
+                active: true
+                type: graphql
+                name: FlightAPI
+                description: ''
+                group: ''
+                modificationDate: 1757688803
+                path: null
+                createDate: 1757671331
+            schema:
+                queryEntities:
+                    FlightInfo:
+                        id: FlightInfo
+                        name: FlightInfo
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: id
+                                        label: ID
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: key
+                                        label: Key
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: fullpath
+                                        label: 'Full Path'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: FlightID
+                                        label: 'Flight I D'
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Airlineoperator
+                                        label: Airlineoperator
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightmaker
+                                        label: Flightmaker
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightroutes
+                                        label: Flightroutes
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Price
+                                        label: Price
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Seatingcapacity
+                                        label: Seatingcapacity
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightstatus
+                                        label: Flightstatus
+                                        dataType: booleanSelect
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: creationDate
+                                        label: 'Creation Date'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: modificationDate
+                                        label: 'Modification Date'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: published
+                                        label: Published
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: modificationDate
+                                        label: 'Modification Date'
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: filename
+                                        label: Filename
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: classname
+                                        label: classname
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: index
+                                        label: Indexed
+                                        dataType: system
+                                    isOperator: false
+                    FlightRoutes:
+                        id: FlightRoutes
+                        name: FlightRoutes
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: arrivalCity
+                                        label: arrivalCity
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: flightDuration
+                                        label: flightDuration
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: isActive
+                                        label: IsActive
+                                        dataType: checkbox
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: departureCity
+                                        label: departureCity
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: importedFromCSV
+                                        label: 'Imported From C S V'
+                                        dataType: checkbox
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: id
+                                        label: id
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: fullpath
+                                        label: fullpath
+                                        dataType: system
+                                    isOperator: false
+                    AirlineOperator:
+                        id: AirlineOperator
+                        name: AirlineOperator
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: OperatorName
+                                        label: 'Operator Name'
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Countryoforigin
+                                        label: Countryoforigin
+                                        dataType: country
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Logo
+                                        label: Logo
+                                        dataType: image
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: id
+                                        label: id
+                                        dataType: system
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: fullpath
+                                        label: fullpath
+                                        dataType: system
+                                    isOperator: false
+                mutationEntities:
+                    FlightInfo:
+                        id: FlightInfo
+                        name: FlightInfo
+                        update: true
+                        create: true
+                        delete: true
+                        columnConfig:
+                            columns:
+                                -
+                                    attributes:
+                                        attribute: FlightID
+                                        label: 'Flight I D'
+                                        dataType: input
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightmaker
+                                        label: Flightmaker
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightroutes
+                                        label: Flightroutes
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Airlineoperator
+                                        label: Airlineoperator
+                                        dataType: manyToOneRelation
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Price
+                                        label: Price
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Seatingcapacity
+                                        label: Seatingcapacity
+                                        dataType: numeric
+                                    isOperator: false
+                                -
+                                    attributes:
+                                        attribute: Flightstatus
+                                        label: Flightstatus
+                                        dataType: booleanSelect
+                                    isOperator: false
+                specialEntities:
+                    document:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    document_folder:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    asset:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    asset_folder:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    asset_listing:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    object_folder:
+                        read: true
+                        create: true
+                        update: true
+                        delete: true
+                    translation:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+                    translation_listing:
+                        read: false
+                        create: false
+                        update: false
+                        delete: false
+            security:
+                method: datahub_apikey
+                apikey:
+                    - 81a8a0e37228eb16d72bd898c69e5ae9
+                skipPermissionCheck: false
+                disableIntrospection: false
+            workspaces:
+                asset: {  }
+                document: {  }
+                object:
+                    -
+                        read: true
+                        cpath: /Customer
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel1112-1
+                    -
+                        read: true
+                        cpath: /Flight
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel1112-2
+                    -
+                        read: true
+                        cpath: /FlightBooking
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel1112-3
+                    -
+                        read: true
+                        cpath: /FlightMaker
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel1112-4
+                    -
+                        read: true
+                        cpath: /AirlineOperator
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel1112-5
+                    -
+                        read: true
+                        cpath: /FlightRoutes
+                        create: true
+                        update: true
+                        delete: false
+                        id: extModel1112-6
+            permissions:
+                user: {  }
+                role: {  }

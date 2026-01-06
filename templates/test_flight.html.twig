@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight ID Auto-Generation Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .test-title { font-weight: bold; margin-bottom: 10px; }
+        .result { margin: 5px 0; }
+        .api-section { margin-top: 30px; padding: 20px; background-color: #f8f9fa; }
+        button { padding: 10px 20px; margin: 5px; background-color: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .json-output { background-color: #f8f9fa; padding: 10px; border-radius: 3px; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Flight ID Auto-Generation Test</h1>
+    
+    {% if results.overall_success %}
+        <div class="test-section success">
+            <div class="test-title">✅ Overall Result</div>
+            <div class="result">{{ results.message }}</div>
+        </div>
+    {% else %}
+        <div class="test-section error">
+            <div class="test-title">❌ Error</div>
+            <div class="result">{{ results.error }}</div>
+        </div>
+    {% endif %}
+
+    {% if results.test1 %}
+        <div class="test-section">
+            <div class="test-title">Test 1: {{ results.test1.description }}</div>
+            <div class="result">Generated FlightId: <strong>{{ results.test1.flightId }}</strong></div>
+        </div>
+    {% endif %}
+
+    {% if results.test2 %}
+        <div class="test-section">
+            <div class="test-title">Test 2: {{ results.test2.description }}</div>
+            <div class="result">Generated FlightId: <strong>{{ results.test2.flightId }}</strong></div>
+        </div>
+    {% endif %}
+
+    {% if results.test3 %}
+        <div class="test-section">
+            <div class="test-title">Test 3: {{ results.test3.description }}</div>
+            <div class="result">Custom FlightId: <strong>{{ results.test3.flightId }}</strong></div>
+        </div>
+    {% endif %}
+
+    {% if results.test4 %}
+        <div class="test-section">
+            <div class="test-title">Test 4: {{ results.test4.description }}</div>
+            <div class="result">UUID-based ID: <strong>{{ results.test4.uuidBasedId }}</strong></div>
+            <div class="result">Custom format ID: <strong>{{ results.test4.customFormatId }}</strong></div>
+            <div class="result">Sequential ID: <strong>{{ results.test4.sequentialId }}</strong></div>
+        </div>
+    {% endif %}
+
+    <div class="api-section">
+        <h2>API Testing</h2>
+        <p>Test the Flight ID generation via API endpoints:</p>
+        
+        <button onclick="testApi()">Test API Endpoint</button>
+        <button onclick="testSave()">Test Save to Database</button>
+        
+        <div id="api-result" class="json-output" style="display: none;"></div>
+    </div>
+
+    <script>
+        async function testApi() {
+            try {
+                const response = await fetch('/api/test-flight-id');
+                const data = await response.json();
+                document.getElementById('api-result').style.display = 'block';
+                document.getElementById('api-result').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('api-result').style.display = 'block';
+                document.getElementById('api-result').textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function testSave() {
+            try {
+                const response = await fetch('/test-flight-save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        price: 399.99,
+                        seatingCapacity: 200
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('api-result').style.display = 'block';
+                document.getElementById('api-result').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('api-result').style.display = 'block';
+                document.getElementById('api-result').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
